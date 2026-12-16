@@ -1,0 +1,105 @@
+# German translations for ERPNext-Variante-Plus.
+msgid ""
+msgstr ""
+"Project-Id-Version: ERPNext-Variante-Plus\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add Price"
+msgstr "VK-Preis-Diff"
+
+msgid "Configure variant"
+msgstr "Variante konfigurieren"
+
+msgid "Search item template"
+msgstr "Basisartikel suchen"
+
+msgid "Name or item code"
+msgstr "Name oder Artikelnummer"
+
+msgid "No item templates found"
+msgstr "Keine Basisartikel gefunden"
+
+msgid "Base price"
+msgstr "Basispreis"
+
+msgid "Net"
+msgstr "Netto"
+
+msgid "Gross"
+msgstr "Brutto"
+
+msgid "Tax rate"
+msgstr "Steuersatz"
+
+msgid "Variant {0} created"
+msgstr "Variante {0} angelegt"
+
+msgid "{0} is neither an item template nor a variant."
+msgstr "{0} ist weder ein Basisartikel noch eine Variante."
+
+msgid "Add Buying Price"
+msgstr "EK-Preis-Diff"
+
+msgid "Base Buying Rate"
+msgstr "Grund-EK"
+
+msgid "Buying rate of the template without surcharges. Inherited by all variants; a variant's buying price is this rate plus the Add Buying Price of its attribute values."
+msgstr "Einkaufspreis der Vorlage ohne Aufpreise. Wird an alle Varianten vererbt; deren Einkaufspreis ist dieser Preis plus die EK-Preis-Diff ihrer Attributwerte."
+
+msgid "Available"
+msgstr "Verfügbar"
+
+msgid "Show in Configurator"
+msgstr "Im Konfigurator anzeigen"
+
+msgid "Show the available quantity of this warehouse in the variant configurator of quotations and sales orders. Uncheck for warehouses whose stock cannot be sold, e.g. returns."
+msgstr "Zeigt die verfügbare Menge dieses Lagers im Varianten-Konfigurator von Angebot und Auftrag. Abwählen bei Lagern, deren Bestand nicht verkauft werden kann, z. B. Rücksendungen."
+
+msgid "Variant Matrix"
+msgstr "Variantenmatrix"
+
+msgid "Variant Exclusion"
+msgstr "Ausgeschlossene Kombination"
+
+msgid "Variant Exclusions"
+msgstr "Ausgeschlossene Kombinationen"
+
+msgid "Attribute 1"
+msgstr "Attribut 1"
+
+msgid "Attribute 2"
+msgstr "Attribut 2"
+
+msgid "Value 1"
+msgstr "Wert 1"
+
+msgid "Value 2"
+msgstr "Wert 2"
+
+msgid "Shows which values of different attributes can be offered together. A tick means: this combination is possible. Remove the tick for combinations that do not exist. Grey fields join two values of the same attribute – they are not a combination and cannot be clicked. The configurator in quotations and sales orders adjusts the selection automatically and points this out. New attribute values can be combined with all others at first."
+msgstr "Zeigt, welche Werte verschiedener Attribute zusammen angeboten werden können. Ein Häkchen bedeutet: Diese Kombination ist möglich. Entfernen Sie das Häkchen bei Kombinationen, die es nicht gibt. Graue Felder verbinden zwei Werte desselben Attributs – sie sind keine Kombination und lassen sich nicht anklicken. Der Konfigurator in Angebot und Auftrag passt die Auswahl automatisch an und weist darauf hin. Neue Attributwerte sind zunächst mit allen kombinierbar."
+
+msgid "The matrix appears as soon as the template has at least two attributes."
+msgstr "Die Matrix erscheint, sobald die Vorlage mindestens zwei Attribute hat."
+
+msgid "1 existing variant contradicts the matrix."
+msgstr "1 vorhandene Variante widerspricht der Matrix."
+
+msgid "{0} existing variants contradict the matrix."
+msgstr "{0} vorhandene Varianten widersprechen der Matrix."
+
+msgid "{0} „{1}“ and {2} „{3}“ cannot be combined (variant matrix)."
+msgstr "{0} „{1}“ und {2} „{3}“ sind nicht kombinierbar (Variantenmatrix)."
+
+msgid "Combination not possible"
+msgstr "Kombination nicht möglich"
+
+msgid "{0} was changed to {1}."
+msgstr "{0} wurde auf {1} geändert."
+
+msgid "{0} (changes {1})"
+msgstr "{0} (ändert {1})"

@@ -1,0 +1,225 @@
+/* Variant configurator – Frappe variables only, so every theme applies */
+
+/* Row button: coloured bar at the left edge of the index cell, before the number.
+   Positioned absolutely so the row number sits in the same place in every row – with
+   and without bar. The reference is the index cell itself: Frappe makes it "sticky";
+   do NOT override position here, otherwise the cell shifts.
+   Colour via --evp-accent (e.g. company colour from the theme), else Frappe primary. */
+.grid-row .row-index .evp-row-btn {
+	position: absolute;
+	left: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 8px;
+	height: 20px;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	border-radius: 3px;
+	background: var(--evp-accent, var(--primary));
+	cursor: pointer;
+}
+
+.evp-dialog .evp-results {
+	display: flex;
+	flex-direction: column;
+	max-height: 220px;
+	overflow-y: auto;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+}
+.evp-dialog .evp-result {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--padding-sm);
+	padding: var(--padding-xs) var(--padding-sm);
+	background: none;
+	border: none;
+	border-bottom: 1px solid var(--border-color);
+	text-align: left;
+}
+.evp-dialog .evp-result:last-child {
+	border-bottom: none;
+}
+.evp-dialog .evp-result:hover,
+.evp-dialog .evp-result.active {
+	background: var(--control-bg);
+}
+.evp-dialog .evp-result.active .evp-result-name {
+	font-weight: var(--weight-semibold);
+}
+.evp-dialog .evp-empty {
+	padding: var(--padding-sm) 0;
+}
+
+/* Fixed column widths: otherwise the browser recalculates on every selection and the
+   columns jump back and forth with amounts and variant names. */
+.evp-dialog .evp-table {
+	table-layout: fixed;
+	width: 100%;
+}
+.evp-dialog .evp-col-label {
+	width: 32%;
+}
+.evp-dialog .evp-col-value {
+	width: 30%;
+}
+.evp-dialog .evp-col-price {
+	width: 19%;
+}
+/* wrap long attribute or variant names instead of blowing up the column */
+.evp-dialog .evp-table .evp-label,
+.evp-dialog .evp-table tfoot .evp-code {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+/* tabular figures: every digit has the same width, so amounts and quantities line up */
+.evp-dialog .evp-table {
+	margin-top: var(--margin-md);
+	font-variant-numeric: tabular-nums;
+}
+.evp-dialog .evp-table td,
+.evp-dialog .evp-table th {
+	vertical-align: middle;
+}
+.evp-dialog .evp-label {
+	color: var(--text-muted);
+}
+.evp-dialog .evp-net,
+.evp-dialog .evp-gross,
+.evp-dialog .evp-table tfoot td {
+	white-space: nowrap;
+}
+.evp-dialog .evp-total td {
+	font-weight: var(--weight-semibold);
+	border-top: 2px solid var(--border-color);
+}
+
+/* Availability per warehouse: row of the main table, warehouses side by side from the
+   value column; with many warehouses only this part scrolls sideways */
+.evp-dialog .evp-stock-row > td {
+	vertical-align: bottom;
+}
+.evp-dialog .evp-stock-wrap {
+	overflow-x: auto;
+}
+.evp-dialog .evp-stock th,
+.evp-dialog .evp-stock td {
+	white-space: nowrap;
+	padding: 0 var(--padding-lg) 0 0;
+	border: none;
+}
+.evp-dialog .evp-stock th {
+	font-weight: normal;
+	color: var(--text-muted);
+	padding-bottom: var(--padding-xs);
+}
+.evp-dialog .evp-stock-qty {
+	font-weight: var(--weight-semibold);
+}
+.evp-dialog .evp-stock-qty.evp-stock-none {
+	font-weight: normal;
+	color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------- Variant matrix
+   on the template: lower triangle, grouped by attribute. Tick = possible,
+   grey fields = two values of the same attribute (no combination). */
+.evp-matrix {
+	margin-top: var(--margin-md);
+}
+.evp-matrix-title {
+	font-weight: var(--weight-semibold);
+	margin-bottom: var(--margin-xs);
+}
+.evp-matrix-help {
+	color: var(--text-muted);
+	font-size: var(--text-sm);
+	max-width: 60em;
+}
+.evp-matrix-scroll {
+	overflow-x: auto;
+}
+.evp-matrix-table {
+	border-collapse: collapse;
+	font-size: var(--text-sm);
+}
+.evp-matrix-table th,
+.evp-matrix-table td {
+	padding: 2px 6px;
+	white-space: nowrap;
+}
+.evp-matrix-group {
+	text-align: left;
+	font-weight: var(--weight-semibold);
+	border-left: 2px solid var(--border-color);
+}
+.evp-matrix-group.evp-matrix-last > div {
+	width: 0;
+	overflow: visible;
+}
+.evp-matrix-col {
+	vertical-align: bottom;
+	font-weight: normal;
+	color: var(--text-muted);
+}
+.evp-matrix-col span {
+	writing-mode: vertical-rl;
+	transform: rotate(180deg);
+	display: inline-block;
+}
+.evp-matrix-group-row {
+	vertical-align: top;
+	font-weight: var(--weight-semibold);
+	padding-right: var(--padding-md) !important;
+}
+.evp-matrix-row {
+	font-weight: normal;
+	color: var(--text-muted);
+	text-align: right;
+}
+.evp-matrix-table tr.evp-matrix-start > * {
+	border-top: 2px solid var(--border-color);
+}
+.evp-matrix-table .evp-matrix-start {
+	border-left: 2px solid var(--border-color);
+}
+.evp-matrix-cell,
+.evp-matrix-same {
+	width: 26px;
+	height: 26px;
+	text-align: center;
+	border: 1px solid var(--border-color);
+}
+.evp-matrix-cell input {
+	margin: 0;
+	vertical-align: middle;
+}
+.evp-matrix-same {
+	background: var(--gray-200, #e5e7eb);
+}
+.evp-matrix-empty {
+	border: none;
+}
+.evp-matrix-table tr.evp-matrix-start > td.evp-matrix-empty {
+	border-top: none;
+}
+.evp-matrix-warning {
+	margin-top: var(--margin-sm);
+	color: var(--text-color);
+	background: var(--bg-yellow, #fff7d6);
+	padding: var(--padding-xs) var(--padding-sm);
+	border-radius: var(--border-radius);
+	display: inline-block;
+}
+
+/* Configurator: values that do not fit the rest of the selection, and notice after adjustment */
+.evp-dialog option.evp-unfit {
+	color: var(--text-light, #9ca3af);
+}
+.evp-dialog .evp-adjusted {
+	margin-top: var(--margin-sm);
+	padding: var(--padding-xs) var(--padding-sm);
+	background: var(--bg-yellow, #fff7d6);
+	border-radius: var(--border-radius);
+}
